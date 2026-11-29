@@ -55,14 +55,23 @@ export function PostCard({
     );
   }
 
-  // The compact card is the title and the picture, for a row of three on the front page.
+  // The compact card is the date and stage, the title and the picture, for a row of three on the front page.
   if (compact) {
     return (
       <Link
         href={`/blog/${post.slug}`}
         className="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent/40 focus:outline-none focus-visible:border-accent/40"
       >
-        <h3 className="flex-1 text-base font-semibold tracking-tight text-foreground group-hover:text-accent group-focus-visible:text-accent">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-faint">
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {getStages(post).map((stage) => (
+            <Pill key={stage} tone="solid">
+              {stage}
+            </Pill>
+          ))}
+          {post.draft ? <Pill>draft</Pill> : null}
+        </div>
+        <h3 className="mt-2 flex-1 text-base font-semibold tracking-tight text-foreground group-hover:text-accent group-focus-visible:text-accent">
           {post.title}
         </h3>
         {post.image ? (

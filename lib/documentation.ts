@@ -16,10 +16,9 @@ export const DOCUMENTATION_SECTIONS = [
   {
     slug: "components",
     /** A picture for the card on the documentation page, from `public/`. */
-    image: "/documentation/components-overview.webp",
-    imageAlt: "The components of the learning pattern on one sheet: illustrations, colors, frames, an explanation box, notifications, comment pins, the step menu and a thread",
-    // The sheet is shifted up so its heading is out of the frame. Its background is white, so the empty strip below is not seen.
-    imagePosition: "object-center -translate-y-[10%]",
+    image: "/documentation/components-collection.webp",
+    imageAlt: "The components of the learning pattern on one sheet: illustrations, colors, frames, an explanation box, a toast, a notification, cursors, comment pins, the mode tab and the step menu",
+    imagePosition: "object-center",
     imageBg: "bg-white",
     title: "Components",
     text: "Components for learning are interactive building blocks that are made specifically to support the OpenBridge learning patterns. They are either customized versions of existing OpenBridge UI components, or new components that follow the OpenBridge guidelines.",

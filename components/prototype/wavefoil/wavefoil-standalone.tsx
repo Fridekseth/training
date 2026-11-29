@@ -17,7 +17,7 @@ export function WavefoilStandalone() {
       <div style={{ width: 786, height: 590, flexShrink: 0 }}>
         <WavefoilStage conditions={conditions} />
       </div>
-      <ConditionsPicker value={conditions} onChange={setConditions} />
+      <ConditionsPicker onDark value={conditions} onChange={setConditions} />
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function SourcePill({
   return (
     <Link
       href={href}
-      className="inline-flex items-center rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-background"
+      className="inline-flex items-center rounded-md bg-accent-soft px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-background"
     >
       {children}
     </Link>

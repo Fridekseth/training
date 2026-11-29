@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "Interactive building blocks made specifically to support the OpenBridge learning patterns.",
 };
 
-/** One component on the index: a picture, its name and one line on what it is. */
+/** One component on the index: a picture and its name. */
 function Card({ doc }: { doc: ComponentDoc }) {
   return (
     <Link
@@ -50,7 +50,6 @@ function Card({ doc }: { doc: ComponentDoc }) {
             {doc.status === "documented" ? null : <Pill>{STATUS_LABEL[doc.status]}</Pill>}
           </span>
         </div>
-        <p className="mt-1.5 text-sm leading-6 text-muted">{doc.summary}</p>
       </div>
     </Link>
   );

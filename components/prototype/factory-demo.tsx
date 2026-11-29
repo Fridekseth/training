@@ -21,19 +21,18 @@ export function FactoryDemo() {
   const [shortcut, setShortcut] = useState<{ page: PageId; id: number } | null>(null);
 
   return (
-    <>
-      <div className="mt-5">
-        <DemoShortcuts
-          row
-          items={SHORTCUTS}
-          active={shortcut?.page}
-          onPick={(page) => setShortcut((now) => ({ page, id: (now?.id ?? 0) + 1 }))}
-        />
-      </div>
+    // The shortcuts on the left, the screen scaled to the rest of the width.
+    <div className="mt-10 flex flex-col items-start gap-x-8 gap-y-5 md:flex-row">
+      <DemoShortcuts
+        fullSize="/factory"
+        items={SHORTCUTS}
+        active={shortcut?.page}
+        onPick={(page) => setShortcut((now) => ({ page, id: (now?.id ?? 0) + 1 }))}
+      />
       <ScaledFrame
         width={1080}
         height={608}
-        className="mt-4 rounded-lg border border-border shadow-sm"
+        className="w-full min-w-0 flex-1 rounded-lg border border-border shadow-sm"
       >
         {/* Opening it again at a page is a new screen, so the page is asked for when it starts. */}
         <PrototypeStage
@@ -43,6 +42,6 @@ export function FactoryDemo() {
           initialLayer={shortcut ? "training" : undefined}
         />
       </ScaledFrame>
-    </>
+    </div>
   );
 }

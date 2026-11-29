@@ -16,7 +16,7 @@ export default function PrototypePage() {
       <h1 className="text-3xl font-semibold tracking-tight text-foreground">
         Prototype demos
       </h1>
-      <p className="mt-3 max-w-2xl text-[0.975rem] leading-7 text-muted">
+      <p className="mt-3 text-[0.975rem] leading-7 text-muted">
         On this page I have collected all the running demos of the learning
         concepts I&apos;ve built throughout the process. They are all built in
         code using Claude Code, in order to get quicker and more complex
@@ -30,7 +30,7 @@ export default function PrototypePage() {
         <h2 className="text-lg font-semibold tracking-tight text-foreground">
           Wavefoil interface
         </h2>
-        <p className="mt-2 max-w-2xl text-[0.95rem] leading-7 text-muted">
+        <p className="mt-2 text-[0.95rem] leading-7 text-muted">
           This is the newest fully functioning prototype, showing how the
           learning patterns could be applied in the Wavefoil interface. To reach
           the learning patterns, open the hamburger menu and click
@@ -44,17 +44,18 @@ export default function PrototypePage() {
       </section>
 
       <section className="mt-28">
+        <SecondScreenDemo>
         <h2 className="text-lg font-semibold tracking-tight text-foreground">
           Second screen
         </h2>
-        <p className="mt-2 max-w-2xl text-[0.95rem] leading-7 text-muted">
+        <p className="mt-2 text-[0.95rem] leading-7 text-muted">
           The second screen prototype is a concept for a supporting app for a
           phone or tablet, that users can use to take learning out of the bridge
           (or other work environments). It can be used both for learning and
           accessing manuals and documentation when moving away from the fixed
           screens.
         </p>
-        <p className="mt-3 max-w-2xl text-[0.95rem] leading-7 text-muted">
+        <p className="mt-3 text-[0.95rem] leading-7 text-muted">
           In this example the app is a companion to the Wavefoil prototype. The
           homepage gives you the agenda for the day and shortcuts to your most
           used and most recent activity. In this scenario, it also includes a
@@ -64,15 +65,14 @@ export default function PrototypePage() {
           and the app. Not all functions have content, so use the links to find
           the working flows.
         </p>
-
-        <SecondScreenDemo />
+        </SecondScreenDemo>
       </section>
 
       <section className="mt-28">
         <h2 className="text-lg font-semibold tracking-tight text-foreground">
           Factory monitoring interface
         </h2>
-        <p className="mt-2 max-w-2xl text-[0.95rem] leading-7 text-muted">
+        <p className="mt-2 text-[0.95rem] leading-7 text-muted">
           The first prototype for the project was a test on a factory monitoring
           interface. This is a relatively fixed interface, without interactions
           with the systems, which made a natural small scope for the first test.

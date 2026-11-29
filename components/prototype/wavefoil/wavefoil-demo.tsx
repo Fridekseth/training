@@ -30,8 +30,15 @@ export function WavefoilDemo() {
   const [shortcut, setShortcut] = useState<{ page: WfPageId; id: number } | null>(null);
 
   return (
-    <>
-      <div className="mt-5 flex flex-wrap items-start gap-x-8 gap-y-5">
+    // The shortcuts on the left, the screen with the sea state under it on the right.
+    <div className="mt-10 flex flex-col items-start gap-x-8 gap-y-5 md:flex-row">
+      <DemoShortcuts
+        fullSize="/wavefoil"
+        items={SHORTCUTS}
+        active={shortcut?.page}
+        onPick={(page) => setShortcut((now) => ({ page, id: (now?.id ?? 0) + 1 }))}
+      />
+      <div className="w-full min-w-0 max-w-[788px] md:flex-1">
         {/*
           Drawn at its own size, so the frame closes around it instead of stretching
           to the column; box-content keeps the border out of the 786px, so the scale
@@ -45,13 +52,8 @@ export function WavefoilDemo() {
         >
           <WavefoilStage conditions={conditions} onExploring={setExploring} shortcut={shortcut} />
         </ScaledFrame>
-        <DemoShortcuts
-          items={SHORTCUTS}
-          active={shortcut?.page}
-          onPick={(page) => setShortcut((now) => ({ page, id: (now?.id ?? 0) + 1 }))}
-        />
+        <ConditionsPicker value={conditions} onChange={setConditions} />
       </div>
-      <ConditionsPicker value={conditions} onChange={setConditions} />
-    </>
+    </div>
   );
 }

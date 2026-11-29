@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Pill } from "@/components/pill";
 import { formatDate, getPost, getPostParams, getStages } from "@/lib/posts";
 import { PAGE_CONTAINER, PROSE_WIDTH } from "@/lib/layout";
@@ -26,14 +25,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   return (
     <article className={`${PAGE_CONTAINER} py-16`}>
       <div className={`mx-auto ${PROSE_WIDTH}`}>
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
-        >
-          Process
-        </Link>
-
-        <header className="mt-8 border-b border-border pb-8">
+        <header className="border-b border-border pb-8">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-faint">
             <time dateTime={meta.date}>{formatDate(meta.date)}</time>
             {getStages(meta).map((stage) => (
@@ -50,16 +42,6 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
           <p className="mt-3 text-[0.975rem] leading-7 text-muted">
             {meta.summary}
           </p>
-
-          {meta.tags?.length ? (
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {meta.tags.map((tag) => (
-                <li key={tag}>
-                  <Pill>{tag}</Pill>
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </header>
 
         <div className="mt-2">

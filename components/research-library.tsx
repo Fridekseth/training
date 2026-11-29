@@ -1,9 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useMemo, useState } from "react";
-import { ArrowOutward, ExpandMore } from "@/components/icons";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type { ReactNode } from "react";
+import {
+  ArrowBack,
+  ArrowForward,
+  ArrowOutward,
+  ExpandMore,
+} from "@/components/icons";
 import { Pill } from "@/components/pill";
+import { chip, segment } from "@/lib/chip";
 import {
   CATEGORIES,
   formatDate,
@@ -20,6 +34,81 @@ type View = "sources" | "images";
 const THUMB_HEIGHT = 238;
 /** Widest a thumbnail gets. Very wide images, like a toolbar strip, shrink in height instead. */
 const THUMB_MAX_WIDTH = 520;
+
+/**
+ * A row of images that scrolls sideways, without a scroll bar. Buttons at each end move it a
+ * stretch at a time, for those who cannot scroll sideways; each shows only when there is more
+ * to see that way. A finger or a trackpad still scrolls it as before.
+ */
+function ImageStrip({ children }: { children: ReactNode }) {
+  const strip = useRef<HTMLUListElement>(null);
+  const [room, setRoom] = useState({ back: false, forward: false });
+
+  const measure = useCallback(() => {
+    const element = strip.current;
+    if (!element) return;
+    setRoom({
+      back: element.scrollLeft > 4,
+      forward:
+        element.scrollLeft + element.clientWidth < element.scrollWidth - 4,
+    });
+  }, []);
+
+  useEffect(() => {
+    const element = strip.current;
+    if (!element) return;
+    measure();
+    // Images that load later make the row longer, so it is measured again when it changes size.
+    const watch = new ResizeObserver(measure);
+    watch.observe(element);
+    for (const child of element.children) watch.observe(child);
+    return () => watch.disconnect();
+  }, [measure]);
+
+  const move = (way: 1 | -1) =>
+    strip.current?.scrollBy({
+      left: way * strip.current.clientWidth * 0.8,
+      behavior: "smooth",
+    });
+
+  const button =
+    "absolute z-10 grid size-9 place-items-center rounded-full border border-border bg-surface text-foreground shadow-md transition-colors hover:border-accent/40 hover:text-accent";
+
+  return (
+    <div className="relative mt-4">
+      <ul
+        ref={strip}
+        onScroll={measure}
+        className="flex items-start gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {children}
+      </ul>
+      {/* Centred on the images, which are all the same height. */}
+      {room.back ? (
+        <button
+          type="button"
+          aria-label="Scroll the images back"
+          onClick={() => move(-1)}
+          className={`${button} left-2`}
+          style={{ top: THUMB_HEIGHT / 2 - 18 }}
+        >
+          <ArrowBack className="size-4" />
+        </button>
+      ) : null}
+      {room.forward ? (
+        <button
+          type="button"
+          aria-label="Scroll the images forward"
+          onClick={() => move(1)}
+          className={`${button} right-2`}
+          style={{ top: THUMB_HEIGHT / 2 - 18 }}
+        >
+          <ArrowForward className="size-4" />
+        </button>
+      ) : null}
+    </div>
+  );
+}
 
 // A finding is a plain string, or an object with sub-points when a source
 // itself splits a claim into parts. Flatten to plain text for search.
@@ -110,7 +199,9 @@ function VisualLibrary({
         return (
           <li
             key={image.src}
-            className="mb-4 break-inside-avoid rounded-xl border border-border bg-surface p-3"
+            // A block in the columns would carry its margin over a column break and push the second
+            // column down; as an inline block it starts flush at the top of either column.
+            className="mb-4 inline-block w-full break-inside-avoid rounded-xl border border-border bg-surface p-3 align-top"
           >
             <a
               href={image.src}
@@ -128,7 +219,9 @@ function VisualLibrary({
                 // Phone screenshots would otherwise run very tall in a column.
                 style={portrait ? { maxHeight: 440 } : undefined}
                 className={`rounded-lg border border-border transition-colors group-hover:border-accent/40 ${
-                  portrait ? "mx-auto h-auto w-auto max-w-full" : "h-auto w-full"
+                  portrait
+                    ? "mx-auto h-auto w-auto max-w-full"
+                    : "h-auto w-full"
                 }`}
               />
             </a>
@@ -211,7 +304,7 @@ function PaperCard({
       </p>
 
       {paper.images?.length ? (
-        <ul className="mt-4 flex items-start gap-3 overflow-x-auto pb-1">
+        <ImageStrip>
           {paper.images.map((image) => {
             // Fixed height, width from the image's own proportions, so phone
             // and desktop screenshots sit in one strip at a readable size.
@@ -245,7 +338,7 @@ function PaperCard({
               </li>
             );
           })}
-        </ul>
+        </ImageStrip>
       ) : null}
 
       {detailCount > 0 ? (
@@ -357,12 +450,10 @@ export function ResearchLibrary({ papers }: { papers: Paper[] }) {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    document
-      .getElementById(target)
-      ?.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start",
-      });
+    document.getElementById(target)?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
     history.replaceState(null, "", `#${target}`);
     const timer = setTimeout(() => setTarget(null), 2000);
     return () => clearTimeout(timer);
@@ -414,68 +505,65 @@ export function ResearchLibrary({ papers }: { papers: Paper[] }) {
           />
         </label>
 
-        <div className="flex flex-wrap gap-1.5">
-          {tabs.map((tab) => {
-            const active = filter === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(tab)}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                  active
-                    ? "bg-accent text-background"
-                    : "border border-border text-muted hover:text-foreground"
-                }`}
-              >
-                {tab}
-                <span className={active ? "opacity-70" : "text-faint"}>
-                  {" "}
-                  {counts.get(tab)}
-                </span>
-              </button>
-            );
-          })}
+        {/* The filters, and the switch between the sources and the visual library on the same line. */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {tabs.map((tab) => {
+              const active = filter === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(tab)}
+                  className={chip(active)}
+                >
+                  {tab}
+                  <span className={active ? "opacity-70" : "text-faint"}>
+                    {" "}
+                    {counts.get(tab)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            role="group"
+            aria-label="View"
+            // A toggle: one frame with the two choices flush inside it, as tall as the filters beside it.
+            className="inline-flex overflow-hidden rounded-lg border border-border/40"
+          >
+            {(
+              [
+                ["sources", "Sources"],
+                ["images", "Visual library"],
+              ] as const
+            ).map(([value, label]) => {
+              const active = view === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setView(value)}
+                  // The chosen one has all four corners rounded, so it reads as a piece set into the frame.
+                  className={`cursor-pointer ${segment(active)}`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-6">
         <p aria-live="polite" className="text-xs text-faint">
           {view === "images"
             ? `${imageCount} ${imageCount === 1 ? "image" : "images"} from ${sourcesWithImages} ${sourcesWithImages === 1 ? "source" : "sources"}`
             : `${visible.length} of ${papers.length} ${papers.length === 1 ? "source" : "sources"}`}
         </p>
-
-        <div
-          role="group"
-          aria-label="View"
-          className="inline-flex rounded-full border border-border p-0.5"
-        >
-          {(
-            [
-              ["sources", "Sources"],
-              ["images", "Visual library"],
-            ] as const
-          ).map(([value, label]) => {
-            const active = view === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setView(value)}
-                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? "bg-accent text-background"
-                    : "text-muted hover:text-foreground"
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
       {visible.length === 0 ? (

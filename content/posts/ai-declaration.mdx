@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "AI declaration",
+  date: "2026-11-29",
+  summary: "How I have used AI in this project, and what is my own work.",
+  // The Claude logo, by Anthropic. Image from anylogo.ai/blog/claude-logo.
+  image: "/posts/ai-declaration/claude-logo.png",
+  imageAlt: "The Claude logo: an orange starburst next to the word Claude",
+  stage: "reflection",
+  tags: ["AI", "process", "prototyping"],
+};
+
+Throughout this project, an important focus has been to gain a deeper understanding of the
+domain knowledge within web development, as well as the use of agentic workflows when working
+in the intersection between design and development. Using AI as a tool has been an effective
+way of learning basic development and expanding my possibilities as a designer. The approach
+allowed for rapid prototyping and user feedback, and became an arena for testing my concepts
+in a more real context.
+
+In this post I describe which tools I have used, what I have used them for, and what is my
+own work. In short: AI has helped me turn my designs into working code, but the design work is
+mine. Every prototype and page on this site is based on my own sketches in Figma.
+
+{/* The list stands with its heading, beside the logo on the right. */}
+<div className="mt-12 mb-6 flex flex-col gap-6 md:flex-row md:gap-10 md:items-start">
+<div className="md:flex-1 [&>h2:first-child]:mt-0">
+
+## Tools I have used
+
+- **Claude Code** (Anthropic): an AI assistant that writes and edits code. I have used it to
+  build the prototypes and this website.
+- **Claude chat** (Anthropic): An AI chat, that I used for help with text and research. Tasks
+  like summarizing audio transcripts and academic papers.
+- **Figma MCP**: a connection that lets Claude read Figma files, so it can build code directly
+  from the design.
+
+</div>
+<figure className="m-0 md:w-80 md:shrink-0">
+<img
+  src="/posts/ai-declaration/claude-logo.png"
+  alt="The Claude logo: an orange starburst next to the word Claude"
+/>
+<figcaption className="mt-2 text-xs leading-snug text-muted">The Claude logo, by Anthropic. Source: <a href="https://claude.com" target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">claude.com</a>.</figcaption>
+</figure>
+</div>
+
+## How I used AI
+
+### Prototyping
+
+My process has been the same throughout the project. I first design the screens and
+components in Figma. Then I give Claude Code the link to the Figma frame together with a
+prompt that describes what should happen. Claude builds the prototype in code, using the
+official OpenBridge component library, so the prototypes use the real OpenBridge components,
+icons and tokens.
+
+I found this way of working through a series of tests, which I describe in
+[First prototyping experiments](/blog/prototyping-experiments).
+
+The decisions about what to build have been mine: the layout, the interaction, the visual
+language and what to test. I have checked every result against my sketches and in the
+browser, and asked for changes when something did not match. It often took multiple prompts
+before a component worked the way I had designed it.
+
+### This website
+
+The website is also built with Claude Code. I decided what the site should contain, how it is
+structured, and how it should look, and Claude wrote the code. This includes the documentation
+pages and the interactive demos of the components. I have reviewed the pages and asked for
+changes along the way.
+
+### Text
+
+The blog posts and the documentation texts are written by me, with help from Claude to fix
+typos, translate some text between Norwegian and English, and consider structure and content.
+
+### Research
+
+I used AI to find and summarise sources, to quickly cover more ground in the research phase.
+All sources used are read and evaluated by me directly.
+
+## What is my own work
+
+- The concept and the research question.
+- All design decisions, and the Figma sketches that every prototype is built from.
+- The user research: the interviews, the feedback from the OpenBridge seminar and the field trip.
+- The user testing of the prototypes.
+- The texts in the blog posts and the documentation.
+
+## Privacy and confidentiality
+
+The interviewees and the crew I met are anonymous on this site, and confidential information
+from the field trip is kept out of it.
+
+## Reflection
+
+Working with AI made it possible to build working, clickable prototypes with real components
+in one semester, which I could not have done on my own in the same time. That meant I could
+test my ideas with users in something close to a real interface, rather than in static
+sketches.
+
+## Responsibility
+
+I have checked everything that is published on this site, and I take responsibility for the
+content.

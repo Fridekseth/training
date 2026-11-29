@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { chip } from "@/lib/chip";
 
 /** Copies through a hidden text field. It works in the click itself, in every browser. */
 function copyWithTextarea(text: string) {
@@ -53,7 +54,10 @@ export function CopySvgButton({ src, name }: { src: string; name: string }) {
     const text = code.current;
     if (text) {
       if (copyWithTextarea(text)) return show(true);
-      navigator.clipboard?.writeText(text).then(() => show(true), () => show(false));
+      navigator.clipboard?.writeText(text).then(
+        () => show(true),
+        () => show(false),
+      );
       return;
     }
     // Not fetched yet: hand the clipboard a promise of the code, which it accepts in the click.
@@ -63,7 +67,10 @@ export function CopySvgButton({ src, name }: { src: string; name: string }) {
         .then((t) => new Blob([t], { type: "text/plain" }));
       navigator.clipboard
         .write([new ClipboardItem({ "text/plain": blob })])
-        .then(() => show(true), () => show(false));
+        .then(
+          () => show(true),
+          () => show(false),
+        );
     } catch {
       show(false);
     }
@@ -73,10 +80,14 @@ export function CopySvgButton({ src, name }: { src: string; name: string }) {
     <button
       type="button"
       onClick={copy}
-      className="shrink-0 rounded-md border border-border bg-surface px-2 py-0.5 text-xs font-medium text-muted transition-colors hover:border-accent hover:text-accent"
+      className={`shrink-0 ${chip()}`}
       aria-label={`Copy ${name} as SVG`}
     >
-      {state === "copied" ? "Copied" : state === "failed" ? "Failed" : "Copy SVG"}
+      {state === "copied"
+        ? "Copied"
+        : state === "failed"
+          ? "Failed"
+          : "Copy SVG"}
     </button>
   );
 }

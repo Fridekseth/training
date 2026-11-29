@@ -12,6 +12,7 @@ import {
   SwitchControl,
   TextControl,
 } from "./preview-stage";
+import { chip } from "@/lib/chip";
 
 const notoSans = Noto_Sans({ subsets: ["latin"], display: "swap" });
 
@@ -60,7 +61,7 @@ export function ModeTabPreview() {
         <button
           type="button"
           onClick={() => setRound((now) => now + 1)}
-          className="rounded-full border border-border px-3 py-1 text-sm text-muted transition-colors hover:border-accent/40 hover:text-accent"
+          className={chip()}
         >
           Replay
         </button>

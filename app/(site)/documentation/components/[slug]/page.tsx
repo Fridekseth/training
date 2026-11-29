@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ComponentPreview } from "@/components/docs/previews";
 import { DocNav } from "@/components/docs/doc-nav";
-import { SectionNav } from "@/components/docs/section-nav";
 import { Pill } from "@/components/pill";
 import {
   STATUS_LABEL,
@@ -60,9 +59,6 @@ export default async function ComponentPage(props: PageProps<"/documentation/com
               {meta.beta ? <Pill tone="beta">Beta</Pill> : null}
             </div>
           </header>
-
-          {/* The tabs right under the title, so the sections can be reached before the preview. */}
-          <SectionNav target="doc-content" lead={{ id: "demo", title: "Demo" }} />
 
           {/* The component itself, to try before reading about it. */}
           <div id="demo" className="mt-8 max-w-[46rem] scroll-mt-32">

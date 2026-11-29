@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { DemoShortcuts } from "../../demo-shortcuts";
 
 /** Where the shortcuts take the frame: pages of the app. */
@@ -19,12 +19,20 @@ const SHORTCUTS = [
  * The size of the frame is set here in styles of its own, and not by classes, so
  * the iframe never falls back to the browser's small default size.
  */
-export function SecondScreenDemo() {
+export function SecondScreenDemo({ children }: { children?: ReactNode }) {
   const [src, setSrc] = useState<(typeof SHORTCUTS)[number][0]>(SHORTCUTS[0][0]);
 
   return (
-    <div style={{ marginTop: 20, display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "20px 32px" }}>
+    // The text and the shortcuts under it on the left, the phone on the right.
+    <div className="flex flex-col gap-x-16 gap-y-10 md:flex-row md:items-start">
+      <div className="min-w-0 md:flex-1">
+        {children}
+        <div className="mt-6">
+          <DemoShortcuts items={SHORTCUTS} active={src} onPick={setSrc} />
+        </div>
+      </div>
       <div
+        className="mx-auto shrink-0 md:mx-0"
         style={{
           width: 392,
           maxWidth: "100%",
@@ -44,7 +52,6 @@ export function SecondScreenDemo() {
           style={{ display: "block", width: "100%", height: "100%", border: 0 }}
         />
       </div>
-      <DemoShortcuts items={SHORTCUTS} active={src} onPick={setSrc} />
     </div>
   );
 }

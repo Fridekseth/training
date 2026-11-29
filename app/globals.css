@@ -95,3 +95,40 @@ body {
 :root:not([data-theme="dark"]) .theme-toggle-to-light {
   display: none;
 }
+
+/*
+  The navigation slides down from above the window when the site is first
+  opened. The header stays mounted while moving between pages, so it only
+  happens once.
+*/
+@keyframes nav-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Out of sight until the page is ready, so it slides in once and at its right width. */
+.nav-waiting {
+  opacity: 0;
+  transform: translateY(-120%);
+}
+
+.nav-drop-in {
+  animation: nav-drop-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-waiting {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-drop-in {
+    animation: none;
+  }
+}

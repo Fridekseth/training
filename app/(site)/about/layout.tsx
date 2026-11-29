@@ -1,9 +1,5 @@
-import { PAGE_CONTAINER, PROSE_WIDTH } from "@/lib/layout";
-// Gives the MDX `about` page the same reading column as the rest of the site.
+import { PAGE_CONTAINER } from "@/lib/layout";
+// The About page spans the same width as the other pages, from the left edge of the content.
 export default function AboutLayout({ children }: LayoutProps<"/about">) {
-  return (
-    <div className={`${PAGE_CONTAINER} py-16`}>
-      <div className={`mx-auto ${PROSE_WIDTH}`}>{children}</div>
-    </div>
-  );
+  return <div className={`${PAGE_CONTAINER} py-16`}>{children}</div>;
 }
