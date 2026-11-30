@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowForward } from "@/components/icons";
 import { PostCard } from "@/components/post-card";
 import { getPosts } from "@/lib/posts";
-import { papers } from "@/content/papers";
 import { PAGE_CONTAINER } from "@/lib/layout";
 
 export default async function HomePage() {
@@ -60,17 +59,24 @@ export default async function HomePage() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/blog"
-                className="inline-flex items-center justify-between gap-6 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                href="/report"
+                className="inline-flex items-center justify-between gap-4 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
               >
-                Latest updates
+                Project report
+                <ArrowForward className="size-4" />
+              </Link>
+              <Link
+                href="/blog"
+                className="inline-flex items-center justify-between gap-4 rounded-lg border border-accent px-4 py-2.5 text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
+              >
+                Updates
                 <ArrowForward className="size-4" />
               </Link>
               <Link
                 href="/research"
-                className="inline-flex items-center justify-between gap-6 rounded-lg border border-accent px-5 py-2.5 text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
+                className="inline-flex items-center justify-between gap-4 rounded-lg border border-accent px-4 py-2.5 text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
               >
-                {papers.length} references
+                References
                 <ArrowForward className="size-4" />
               </Link>
             </div>
@@ -107,7 +113,7 @@ export default async function HomePage() {
             <div className="mt-8">
               <Link
                 href="/documentation"
-                className="inline-flex items-center justify-between gap-6 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                className="inline-flex items-center justify-between gap-4 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
               >
                 Documentation
                 <ArrowForward className="size-4" />
