@@ -75,7 +75,11 @@ export default async function ComponentsPage() {
           tried. Below it come five sections, always in the same order, showing how it works and how
           to use it.
         </p>
-        <ol className="mt-5 grid gap-x-10 gap-y-3 sm:grid-cols-2">
+        {/* Filled down, so the first column is read to its end before the second. */}
+        <ol
+          className="mt-5 grid gap-x-10 gap-y-3 sm:grid-flow-col sm:grid-cols-2 sm:[grid-template-rows:repeat(var(--rows),auto)]"
+          style={{ "--rows": Math.ceil(SECTIONS.length / 2) } as React.CSSProperties}
+        >
           {SECTIONS.map(([name, text], at) => (
             <li key={name} className="flex gap-3 text-[0.9rem] leading-6 text-muted">
               <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-[0.7rem] leading-none font-semibold text-accent">

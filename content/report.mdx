@@ -1,0 +1,187 @@
+{/*
+  The report, in the author's own words. Each `##` heading is a point in the menu at the side,
+  so a heading added or renamed here is also added or renamed in REPORT_HEADINGS in
+  `app/(site)/report/page.tsx`.
+*/}
+
+## Introduction
+
+Today, the teaching of high complexity work environments is usually completely detached from the real systems. It is often communicated through paper manuals, classroom learning or online certifications, and the actual interfaces people face while at work are often not part of it at all. That, quite physical gap between where people learn and where they work, is the foundation for this project.
+
+The OpenBridge design system is built for these kinds of complex industrial systems. From maritime bridges to the food industry, highly critical environments gain from a design system that makes the interfaces consistent and safe. One way of ensuring this safety, that OpenBridge is yet to explore, lies in how it is taught. This is what this project will explore. Can documentation, learning and training be integrated into OpenBridge interfaces?
+
+Doing so raises a challenge of its own. Training inside a critical interface has to be clearly separate from the live system, so that no one mistakes an exercise for a real operation. At the same time it has to visually belong to the OpenBridge family. The learning layer should feel safe to make mistakes in, motivating to come back to, and human enough that people want to use it, without losing the structure and clarity the design system is known for.
+
+In other words, this project tackles two challenges: The first is where and when the training should happen, while the second is how the visual language should relate to the main interface.
+
+## Background
+
+In critical environments, how well people know the systems directly affects safety. The OpenBridge design system already addresses this safety, by making interfaces consistent and accessible. At the same time, this safety benefit is lost if the users don't receive proper training in the systems and interfaces.
+
+In the maritime field, formal training is extensive, and seafarers go through long education and certification before boarding their first ship. This is regulated internationally by the STCW convention <SourcePill href="#source-stcw">International Maritime Organization, 2017</SourcePill>. A large part of the training also happens on board, with sea time as a requirement for the certificates. Yet, the formal education can not cover all the systems onboard, and much of what is learned on a vessel is learned from other people, on watch, by doing. The people I talked to from the maritime industry confirmed this. Especially secondary equipment, that is not crucial to the main operation, is often learned by trial and error and are prone to misuse. These systems that fall between the gaps of the formal training make for a genuine safety risk.
+
+The way learning in these industries works today is heavily influenced by international standards and regulations, such as ISO, IEC and IEEE, that describe how manuals should be structured and how much training is required. There is a long tradition for use of paper manuals and classroom or simulator training in these standards, making up patterns that might be hard to break. At the same time, we see a shift towards the digital in these guidelines, with the EU machinery regulation <SourcePill href="#source-eu-machinery-regulation">Regulation (EU) 2023/1230, 2023</SourcePill> allowing for digital manuals from January 2027. This might open the possibility to challenge these traditions with an OpenBridge learning pattern.
+
+## Method
+
+This project was done over the course of one full semester, as part of a self directed course in Interaction design at the Oslo School of Architecture and Design. With limited time, the focus was not to deliver a perfect pattern for learning, ready for implementation, but to do a wide exploration as a foundation for further work on the topic. The project was separated into four stages: Visual explorations, state of the art research, prototyping and user testing and lastly final iterations and finalization.
+
+The process has been iterative and design driven, where designing itself has been used as a tool to create new insight. Methods have been adapted underway, moving between research, sketching, prototyping, testing and reflection. The work was documented continuously in a design log and in blog posts on a project website. ([training.fridekseth.no](https://training.fridekseth.no))
+
+## Visual explorations
+
+The starting point of the project was exploring the visual identity of learning. How should learning communicate to the user? How is it different from OpenBridge and what do they have in common?
+
+Some of the most important measures were color, illustrations and elevation. I used the teal color ramp from OpenBridge as the theme color for learning. As it is already implemented in the library, contrast requirements are not an issue, and the soft blue-green shade is reminiscent of the OpenBridge blue, but with a slightly warmer, more welcoming feel. I also introduced a new spot illustration style, that became an effective way to shift the tone of the communication to something more human, approachable and expressive. Lastly, elevation became an important measure to make sure the learning layer would clearly read as a separate world.
+
+{/* The spot illustrations of the learning layer, on the soft teal they stand on in the documentation. */}
+<div className="my-6 overflow-hidden rounded-lg bg-accent-soft">
+<img
+  src="/hero/application-layers.svg"
+  alt="Isometric drawings of puzzle pieces, speech bubbles, a warning triangle, a dumbbell, a book, a bar chart and a magnifying glass"
+  className="block aspect-[16/9] w-full object-cover"
+/>
+</div>
+
+The visual exploration helped me map out the beginnings of a framework for in-system learning.
+
+- **Type:** What types of training can we provide?
+- **Time and place:** When and where does the training happen?
+- **Target group:** Is it for the individual, or for the team?
+- **Boundaries, standards and laws:** What are the technical boundaries training must follow?
+- **Visual communication:** How is training communicated?
+- **Goal:** What do we wish to accomplish?
+- **Evaluation:** How do we know that the training is successful?
+
+To keep a realistic scope, I focused on exploring the first three points: the type of training, the time and place it happens, and who it is for.
+
+## State of the art research
+
+To further develop the early concepts, I needed a deeper understanding of learning theory. With limited time, the literature was narrowed down to five principles that cover a big part of modern learning science.
+
+- **The spacing effect:** Spreading the learning out over time helps us store the information. It comes from one of the earliest empirical studies of learning and is still supported in modern research <SourcePill href="/research#carpenter-spacing">Carpenter et al., 2012</SourcePill> <SourcePill href="/research#ebbinghaus-memory">Ebbinghaus, 1885/1913</SourcePill>.
+- **Retrieval practice:** To retrieve information from memory strengthens learning more than reading the material again <SourcePill href="/research#roediger-karpicke-testing">Roediger & Karpicke, 2006</SourcePill>.
+- **Cognitive load theory:** There is a limit to our working memory and how much new information we can process at once. Good design can reduce the load on working memory, and make way for better learning <SourcePill href="/research#sweller-cognitive-load">Sweller, 1994</SourcePill>.
+- **Desirable difficulties:** Conditions that make learning harder in the moment often give stronger and more lasting learning than conditions that feel easy <SourcePill href="/research#bjork-bjork-desirable-difficulties">Bjork & Bjork, 2011</SourcePill> <SourcePill href="#source-kornell-bjork">Kornell & Bjork, 2008</SourcePill>.
+- **Deliberate practice, with a critical eye:** Practice is an effective way of learning new material, but not the only factor that determines results <SourcePill href="/research#macnamara-maitra-deliberate-practice">Macnamara & Maitra, 2019</SourcePill>.
+
+Across these five studies and principles I saw a clear thread: active effort beats passive exposure. This raised a new challenge when designing for learning, as what feels most effective to the user is rarely what actually sticks best.
+
+With a foundation in learning science, I looked at how others have implemented learning into interfaces. Carroll and Carrithers' training wheels from <SourcePill href="/research#carroll-carrithers-training-wheels">1984</SourcePill>, was an early study on user centered HMI, that looked to reduce cognitive load through design. They blocked off advanced functions for beginners, that resulted in better learning and fewer mistakes. Forty years later, <SourcePill href="/research#forsey-et-al-designing-for-learnability">Forsey et al. (2024)</SourcePill> used the same concept when greying out advanced functions in a military planning tool, which also led to a more even performance across users. <SourcePill href="/research#liu-sra-tasklens">Liu and Sra's (2026)</SourcePill> TaskLens used an LLM to build a simplified interface for one task, which helped beginners a lot but held back more advanced users. Commercial products like <SourcePill href="/research#duolingo-onboarding">Duolingo (2026)</SourcePill>, <SourcePill href="/research#figma-onboarding">Figma (2026)</SourcePill> and <SourcePill href="/research#stripe-sandbox">Stripe (2026)</SourcePill> show some of the same moves in practice. Learning by doing, learning one step at a time, and safe sandboxes could be among the features that make these services so popular.
+
+## Prototyping and user testing
+
+Taking inspiration from the literature and design precedents, I started prototyping my concepts for learning in the interfaces. Instead of attempting to map out every possible way learning might occur, I tested the concepts directly inside existing OpenBridge interfaces, with the idea that when tailoring to enough cases, generic patterns would be revealed. The first test was on a non interactive monitoring screen for a factory, where I tested the concept of a separate learning home-page with onboarding courses, a free-explore mode and scenario based training. I then expanded with the Wavefoil case, where an interactive screen opened up for new forms of practice. New patterns like testing and comment functions were explored.
+
+The Wavefoil case became the main prototype for the project, and went through several iterations. Building the prototypes was also a way of testing different ways of going from design to code. I ended up building the prototypes with Claude Code, using the real OpenBridge component library. This allowed me to easily share the prototypes with users, and do convincing user tests.
+
+<Screens>
+  <img src="/posts/connecting-prototype-to-learning-theory/guided-step-deploy.png" alt="A guided step in Learn: the screen is washed in teal, the Deploy foils button is outlined, and an explanation box points at it" />
+  <img src="/posts/connecting-prototype-to-learning-theory/explore-mode.png" alt="Explore mode: the Wavefoil overview screen framed in teal, with the Explore mode tab in the corner" />
+  <img src="/posts/connecting-prototype-to-learning-theory/explore-thread.png" alt="A thread in collaborate mode: a comment panel on the left, comment pins on the screen, and the STBD deployment bar outlined as the part the thread is about" />
+  <img src="/documentation/patterns/test.png" alt="A question in the mixed test: Where do you go to see the alarms?, with four answers to choose from and the test toolbar along the bottom" />
+</Screens>
+*Learn, Explore, Collaborate and Test in the Wavefoil prototype.*
+
+In October I presented the project at the OpenBridge seminar, for representatives from the maritime industry. Through a total of three workshop sessions of 20 minutes each, I got input and feedback from potential distributors. The concept and visual language were well received, and many of the participants saw potential and value in the solution. Their insights into the practical implementation proved to be very useful. I had not considered details like how user generated content is moderated, and the need for initial training before boarding, something I took with me back to the drawing board.
+
+![The presenter standing beside a screen that shows the project's question, with an audience member listening in the foreground](/posts/openbridge-seminar-feedback/seminar-question.jpg)
+*Workshop with industry professionals on the OpenBridge seminar 22. October 2026. Photo: Andreas Mitchley*
+
+To get in touch with potential users, I boarded a ship on the west coast of Norway in November. Together with PhD fellow Jørgen Dalen, I spent two days aboard, observing day to day routines, conducting interviews and testing and co-creating designs with the crew. We brought both the digital prototypes and printed concept sketches with us, testing them on the ship. This unveiled a much bigger context than what I had imagined when designing. Where I had seen the bridge screens as somewhat isolated systems, it became clear that the operation of a single system demanded collaboration and effort across the whole vessel, from the engine room to the bridge. This became a natural starting point for an expansion of the original scope.
+
+<ImageRow>
+
+![A hand holding up printed sheets with three phone screens of the wave conditions concept, with the bridge windows blurred behind](/posts/field-trip/concept-sketches.webp)
+
+![A person on the bridge holding up a printed sketch of the Wavefoil overview, in front of the chart screen and the sea](/posts/field-trip/overview-sketch.jpg)
+
+</ImageRow>
+*Testing of paper concept sketches on the bridge.*
+
+## Further iterations and finalization
+
+With new insights from the seminar and field trip, I decided to further explore the potential in the extended context of the work. For the in-between time, such as commuting, or the time spent in the cabin at sea, a second screen could bring the learning everywhere the user might need it. A final exploration became a few concepts for second screen patterns designed for mobile or tablet.
+
+Designing for mobile, opens up the possibility for new types of interactions that desktop doesn’t have. I experimented with the phone's gyro sensors to make a more tactile experience when learning motions in a vessel, and touch to let users interact with components to explore changing conditions. I also explored a more social concept for a shift handover, with focus on dynamic communication throughout the shift, rather than a static report at the end.
+
+<Screens phones>
+  <img src="/documentation/patterns/phone-home.png" alt="The home page of the second screen app on a phone: today's agenda, a Sync button, Wavefoil and Navigation to jump back into, and the training log" />
+  <img src="/documentation/patterns/phone-gyro.png" alt="The pitch, roll and heave instrument inside the outline of a hull, moved by tipping the phone, with a button saying Use the motion of the phone" />
+  <img src="/documentation/patterns/phone-waves.png" alt="The wave conditions on a phone: the wave height chart, Optimal waves, and a slider to set the wave height" />
+</Screens>
+*Second screen concepts on a phone: the home page, the motion of the vessel through the phone's gyro, and the wave conditions.*
+
+## Result
+
+The result of the project is a first concept for learning in OpenBridge, documented and published on the project website. The field of learning is big, and not possible to cover in just a few months' work, so an important aspect of this project has been to document it so that it could be a foundation for future projects. The documentation is separated into three categories:
+
+**Visual language:** These are the foundations, such as colors, illustrations, icons and styles, that make up the «language» of OpenBridge learning. It has the important task of separating learning from the main interface. It can be seen as a pedagogical layer, separate from the main OpenBridge identity, while at the same time belonging to the same family.
+
+**Components:** Components for learning are interactive building blocks that are made specifically to support the OpenBridge learning patterns. They are either customized versions of existing OpenBridge UI components, or new components that follow the OpenBridge guidelines.
+
+**Patterns:** Learning patterns describe how visual elements and components can be used in order to achieve effective learning in the interfaces. They show the essential patterns for layout and interaction, and are made to fit different learning scenarios.
+
+- **Overview:** a personal home for training, with personal recommendations and a log of past training and results.
+- **Learn:** a guided run-through of the system in chapters.
+- **Explore:** a safe place to try the interface without affecting the system.
+- **Collaborate:** comments that let crew share experience across shifts and locations.
+- **Practice:** simulated scenarios for critical situations and edge cases.
+- **Test:** mixed questions from all chapters, weighted towards what the learner struggles with.
+- **Second screen:** learning on phones or tablets, away from the bridge.
+
+## The learning patterns in light of learning theory
+
+Most of the new learning patterns are backed in the theory I explored, while some concepts need more testing to prove their effect.
+
+Guided steps that explain one thing at a time, directly in the interface, avoid the split attention that <SourcePill href="/research#sweller-cognitive-load">Sweller (1994)</SourcePill> describes, and follow the concept of progressive disclosure that is supported by both <SourcePill href="/research#forsey-et-al-designing-for-learnability">Forsey et al. (2024)</SourcePill> and the TaskLens project <SourcePill href="/research#liu-sra-tasklens">Liu & Sra, 2026</SourcePill>. Their warning that experienced users can be held back, is tackled in the step menu that always offers a shortcut or a way out for those who need it. Explore follows the idea of a safe, clearly separate practice space, and the tests build on <SourcePill href="/research#ebbinghaus-memory">Ebbinghaus's (1885/1913)</SourcePill> retrieval practice. The added mixed tests, provide a harder, interleaved and spaced learning, that boosts retention further.
+
+The concept with the least support is that of collaboration and learning from peers. Nothing in the collected literature touches on this type of learning, so this is something that needs to be explored further.
+
+## Reflection and conclusion
+
+So, can complex work environments be taught through the systems themselves? My findings suggest that much of it can, but there is still work to be done. Guided learning, exploring and practising, can be effectively built into the systems, as long as the visual language makes sure it is never mistaken for the live system. At the same time, user insight showed that not all learning can happen on the work screens, and limiting the solution to the main interface might miss out on valuable opportunities for learning. A learning pattern in OpenBridge might not want to think of the solution as one place for training, but rather a connected learning path, in a familiar design, that follows the user and adapts to their needs.
+
+This initial project was completed in December 2026, but the work on learning in OpenBridge will continue in the research lab, where a new research project on the topic is in the making. Several questions remain unanswered, and the learning patterns need to be tested in more contexts before they can enter the official OpenBridge design system. Some questions for further exploration are:
+
+1. Where can training happen?
+2. How are systems maintained and content moderated?
+3. How do users log in and track their progress on shared stations?
+4. How do you make training low-effort enough that people actually do it?
+5. How do we evaluate whether the training is successful?
+
+## References
+
+<div className="my-4 text-muted [&_p]:m-0 [&_p+p]:mt-3 [&_p]:scroll-mt-32 [&_p:target]:text-accent [&_p]:text-[0.9rem] [&_p]:leading-6 [&_p]:pl-8 [&_p]:-indent-8 [&_a]:break-all">
+
+Bjork, E. L., & Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In M. A. Gernsbacher, R. W. Pew, L. M. Hough, & J. R. Pomerantz (Eds.), *Psychology and the real world: Essays illustrating fundamental contributions to society* (pp. 56–64). Worth Publishers.
+
+Carpenter, S. K., Cepeda, N. J., Rohrer, D., Kang, S. H. K., & Pashler, H. (2012). Using spacing to enhance diverse forms of learning: Review of recent research and implications for instruction. *Educational Psychology Review, 24*(3), 369–378. [https://doi.org/10.1007/s10648-012-9205-z](https://doi.org/10.1007/s10648-012-9205-z)
+
+Carroll, J. M., & Carrithers, C. (1984). Training wheels in a user interface. *Communications of the ACM, 27*(8), 800–806. [https://doi.org/10.1145/358198.358218](https://doi.org/10.1145/358198.358218)
+
+Duolingo. (2026). *Duolingo* [Mobile app]. [https://www.duolingo.com/](https://www.duolingo.com/)
+
+Ebbinghaus, H. (1913). *Memory: A contribution to experimental psychology* (H. A. Ruger & C. E. Bussenius, Trans.). Teachers College, Columbia University. (Original work published 1885)
+
+Figma. (2026). *Figma Design* [Computer software]. [https://www.figma.com/](https://www.figma.com/)
+
+Forsey, H., Leahy, D., Fields, B., Minocha, S., Attfield, S., & Snell, T. (2024). Designing for learnability: Improvement through layered interfaces. *Ergonomics in Design: The Quarterly of Human Factors Applications, 33*(3), 135–141. [https://doi.org/10.1177/10648046241273291](https://doi.org/10.1177/10648046241273291)
+
+<p id="source-stcw">International Maritime Organization. (2017). *STCW including 2010 Manila amendments: STCW Convention and STCW Code* (2017 ed.). International Maritime Organization.</p>
+
+<p id="source-kornell-bjork">Kornell, N., & Bjork, R. A. (2008). Learning concepts and categories: Is spacing the "enemy of induction"? *Psychological Science, 19*(6), 585–592. [https://doi.org/10.1111/j.1467-9280.2008.02127.x](https://doi.org/10.1111/j.1467-9280.2008.02127.x)</p>
+
+Liu, Y., & Sra, M. (2026). TaskLens: Generating task-conditioned scaffolded interfaces for learning professional creative software. In *Proceedings of the 2026 ACM Designing Interactive Systems Conference (DIS '26)* (pp. 17–38). ACM. [https://doi.org/10.1145/3800645.3813081](https://doi.org/10.1145/3800645.3813081)
+
+Macnamara, B. N., & Maitra, M. (2019). The role of deliberate practice in expert performance: Revisiting Ericsson, Krampe & Tesch-Römer (1993). *Royal Society Open Science, 6*(8), 190327. [https://doi.org/10.1098/rsos.190327](https://doi.org/10.1098/rsos.190327)
+
+<p id="source-eu-machinery-regulation">Regulation (EU) 2023/1230 of the European Parliament and of the Council of 14 June 2023 on machinery and repealing Directive 2006/42/EC of the European Parliament and of the Council and Council Directive 73/361/EEC. (2023). *Official Journal of the European Union, L 165*, 1–102. [https://eur-lex.europa.eu/eli/reg/2023/1230/oj](https://eur-lex.europa.eu/eli/reg/2023/1230/oj)</p>
+
+Roediger, H. L., III, & Karpicke, J. D. (2006). The power of testing memory: Basic research and implications for educational practice. *Perspectives on Psychological Science, 1*(3), 181–210. [https://doi.org/10.1111/j.1745-6916.2006.00012.x](https://doi.org/10.1111/j.1745-6916.2006.00012.x)
+
+Stripe. (2026). *Stripe Dashboard* [Web application]. [https://stripe.com/](https://stripe.com/)
+
+Sweller, J. (1994). Cognitive load theory, learning difficulty, and instructional design. *Learning and Instruction, 4*(4), 295–312. [https://doi.org/10.1016/0959-4752(94)90003-5](https://doi.org/10.1016/0959-4752(94)90003-5)
+
+</div>

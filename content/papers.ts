@@ -70,11 +70,11 @@ export const papers: Paper[] = [
       "Harold Pashler",
     ],
     year: 2012,
-    venue: "Educational Psychology Review, 24, 369–378",
+    venue: "Educational Psychology Review, 24(3), 369–378",
     url: "https://files.eric.ed.gov/fulltext/ED536925.pdf",
     accessed: "2026-09-03",
     citation:
-      "Carpenter, S. K., Cepeda, N. J., Rohrer, D., Kang, S. H. K., & Pashler, H. (2012). Using spacing to enhance diverse forms of learning: Review of recent research and implications for instruction. Educational Psychology Review, 24, 369–378.",
+      "Carpenter, S. K., Cepeda, N. J., Rohrer, D., Kang, S. H. K., & Pashler, H. (2012). Using spacing to enhance diverse forms of learning: Review of recent research and implications for instruction. Educational Psychology Review, 24(3), 369–378. https://doi.org/10.1007/s10648-012-9205-z",
     category: ["learning"],
     type: "article",
     keywords: [
@@ -360,7 +360,7 @@ export const papers: Paper[] = [
     url: "https://archive.org/details/memorycontributi00ebbiuoft/page/2/mode/2up",
     accessed: "2026-09-05",
     citation:
-      "Ebbinghaus, H. (1885/1913). Memory: A contribution to experimental psychology (H. A. Ruger & C. E. Bussenius, Trans.). Teachers College, Columbia University.",
+      "Ebbinghaus, H. (1913). Memory: A contribution to experimental psychology (H. A. Ruger & C. E. Bussenius, Trans.). Teachers College, Columbia University. (Original work published 1885)",
     category: ["learning"],
     type: "book",
     keywords: ["forgetting curve", "spacing effect", "retention", "memory"],
@@ -441,7 +441,7 @@ export const papers: Paper[] = [
     url: "https://www.duolingo.com/",
     accessed: "2026-09-09",
     citation:
-      "Duolingo, Inc. (2026). Duolingo (iOS app). Onboarding and first lesson, screenshots captured 9 September 2026.",
+      "Duolingo. (2026). Duolingo [Mobile app]. https://www.duolingo.com/",
     category: ["design precedent", "learning", "UX"],
     type: "design",
     keywords: [
@@ -508,7 +508,7 @@ export const papers: Paper[] = [
     url: "https://www.figma.com/",
     accessed: "2026-09-10",
     citation:
-      "Figma, Inc. (2026). Figma Design. Onboarding and the Figma basics tutorial, screenshots captured September 2026.",
+      "Figma. (2026). Figma Design [Computer software]. https://www.figma.com/",
     category: ["design precedent", "learning", "UX"],
     type: "design",
     keywords: [
@@ -606,7 +606,7 @@ export const papers: Paper[] = [
     url: "https://stripe.com/",
     accessed: "2026-09-10",
     citation:
-      "Stripe, Inc. (2026). Stripe Dashboard. Onboarding and sandbox, screenshots captured September 2026.",
+      "Stripe. (2026). Stripe Dashboard [Web application]. https://stripe.com/",
     category: ["design precedent", "learning", "UX"],
     type: "design",
     keywords: [

@@ -26,9 +26,10 @@ export const DOCUMENTATION_SECTIONS = [
   {
     slug: "patterns",
     /** A picture for the card on the documentation page, from `public/`. */
-    image: "/posts/connecting-prototype-to-learning-theory/guided-step-deploy.png",
-    imageAlt: "A guided step in the Wavefoil prototype: an explanation box pointing at the Deploy foils button, with the mode tab in the corner",
+    image: "/documentation/patterns-preview.webp",
+    imageAlt: "A flow diagram in teal: squares, rectangles and diamonds joined by lines, branching from one diamond into three paths",
     imagePosition: "object-center",
+    imageBg: "bg-white",
     title: "Patterns",
     text: "The Learning patterns are the foundation for how learning in OpenBridge works. They show the essential patterns for layout and interaction, and are made to fit different learning scenarios.",
   },

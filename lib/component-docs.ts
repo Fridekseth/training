@@ -39,7 +39,8 @@ export const SECTIONS = [
   ["Overview", "What it is."],
   ["Features", "What it does."],
   ["Variants", "The different forms it comes in."],
-  ["Specs", "Sizes, positions and timings, as numbers."],
+  // Taken out for now, with the Specs on every page; kept to be put back.
+  // ["Specs", "Sizes, positions and timings, as numbers."],
   ["Guidelines", "How to use and how not to use it."],
 ] as const;
 

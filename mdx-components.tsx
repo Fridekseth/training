@@ -9,6 +9,7 @@ import {
   Dont,
   Figure,
   Gallery,
+  Screens,
   SpecTable,
   State,
   States,
@@ -19,13 +20,7 @@ import { PromptBox } from "@/components/prompt-box";
 import { Shot, Table, Td, Th } from "@/components/post-table";
 import { PrototypeEmbed } from "@/components/prototype-embed";
 import { SourcePill } from "@/components/source-pill";
-
-/** The text of a heading as an address, so a link can point at it. */
-const slugify = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+import { slugify } from "@/lib/slugify";
 
 /*
   Styles for elements produced by markdown. Applied here rather than via a
@@ -49,6 +44,7 @@ const components: MDXComponents = {
   Dont,
   Figure,
   Gallery,
+  Screens,
   SpecTable,
   State,
   States,

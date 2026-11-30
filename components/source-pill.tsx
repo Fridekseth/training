@@ -13,11 +13,18 @@ export function SourcePill({
   href: string;
   children: ReactNode;
 }) {
+  const className =
+    "inline-flex items-center rounded-md bg-accent-soft px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-background";
+  // A source further down the same page is a plain link, so the browser marks it as the one jumped to.
+  if (href.startsWith("#")) {
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <Link
-      href={href}
-      className="inline-flex items-center rounded-md bg-accent-soft px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-background"
-    >
+    <Link href={href} className={className}>
       {children}
     </Link>
   );

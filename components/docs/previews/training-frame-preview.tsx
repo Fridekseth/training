@@ -3,7 +3,7 @@
 import { Noto_Sans } from "next/font/google";
 import { useRef, useState } from "react";
 import { TrainingFrame } from "@/components/prototype/wavefoil/training-frame";
-import { PreviewStage } from "./preview-stage";
+import { ScreenBox } from "./preview-stage";
 import { chip } from "@/lib/chip";
 
 const notoSans = Noto_Sans({ subsets: ["latin"], display: "swap" });
@@ -15,9 +15,9 @@ export function TrainingFramePreview() {
 
   return (
     <div className={notoSans.className}>
-      <PreviewStage layer={layer} ring height={300}>
+      <ScreenBox layer={layer}>
         <TrainingFrame key={round} />
-      </PreviewStage>
+      </ScreenBox>
       <div className="mt-3 flex flex-wrap items-center justify-end gap-x-6 gap-y-2">
         <button
           type="button"

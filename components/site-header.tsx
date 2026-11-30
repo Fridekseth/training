@@ -11,6 +11,7 @@ const NAV = [
   { href: "/blog", label: "Process" },
   { href: "/prototype", label: "Demo" },
   { href: "/documentation", label: "Documentation" },
+  { href: "/report", label: "Report" },
   { href: "/about", label: "About" },
 ] as const;
 
@@ -91,7 +92,7 @@ export function SiteHeader() {
     let visible = true;
     const update = () => {
       // On a narrow screen the links wrap under the logo, so the pill keeps the full width there.
-      const wide = window.matchMedia("(min-width: 480px)").matches;
+      const wide = window.matchMedia("(min-width: 540px)").matches;
       setSnug(visible && wide ? measure() : null);
     };
     // The picture counts as passed when its bottom has gone up behind the header.
@@ -135,7 +136,7 @@ export function SiteHeader() {
         {/* A single pill, so the navigation reads as one object on the page. */}
         <div
           ref={pill}
-          className="mx-auto flex flex-wrap items-center gap-x-4 gap-y-1 overflow-hidden rounded-full max-[479px]:rounded-3xl border border-accent/30 bg-accent-soft/80 px-4 py-2 backdrop-blur-sm sm:gap-x-6 sm:px-5"
+          className="mx-auto flex flex-wrap items-center gap-x-4 gap-y-1 overflow-hidden rounded-full max-[539px]:rounded-3xl border border-accent/30 bg-accent-soft/80 px-4 py-2 backdrop-blur-sm sm:gap-x-6 sm:px-5"
           style={{
             // Lengths at both ends, so the browser can animate between them; a soft, long ease out.
             width: snug === null ? "100%" : `${snug}px`,
@@ -162,10 +163,10 @@ export function SiteHeader() {
             />
           </Link>
 
-          {/* Below 480px the five links do not fit beside the logo, so they sit on a row of their own, under the logo and the toggle. */}
+          {/* Below 540px the links do not fit beside the logo, so they sit on a row of their own under the logo and the toggle, and wrap onto a second row on the narrowest screens. */}
           <nav
             ref={nav}
-            className="order-last flex w-full flex-1 items-center justify-center gap-4 min-[480px]:order-none min-[480px]:w-auto min-[480px]:gap-3 sm:gap-7"
+            className="order-last flex w-full flex-1 basis-full flex-wrap items-center justify-center gap-x-4 gap-y-0.5 min-[540px]:order-none min-[540px]:flex-nowrap min-[540px]:basis-0 min-[540px]:w-auto min-[540px]:gap-3 sm:gap-4 md:gap-7"
           >
             {NAV.map(({ href, label }) => {
               const active =
@@ -187,7 +188,7 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center text-accent max-[479px]:ml-auto">
+          <div className="flex shrink-0 items-center text-accent max-[539px]:ml-auto">
             <ThemeToggle />
           </div>
         </div>

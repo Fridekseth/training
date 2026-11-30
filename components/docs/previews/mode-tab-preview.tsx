@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import type { Corner } from "@/components/prototype/wavefoil/corner-tools";
 import { ModeTab, TAB_WIDTH } from "@/components/prototype/wavefoil/training-tab";
 import {
-  PreviewStage,
+  ScreenBox,
   ControlRow,
   Controls,
   SelectControl,
@@ -40,8 +40,8 @@ export function ModeTabPreview() {
 
   return (
     <div className={notoSans.className}>
-      {/* As high as the tab with room to drag it between the corners. */}
-      <PreviewStage layer={layer} height={200}>
+      {/* The same empty screen as the training frame's, so the tab keeps to the corners of a screen. */}
+      <ScreenBox layer={layer}>
         <ModeTab
           key={round}
           corner={corner}
@@ -55,7 +55,7 @@ export function ModeTabPreview() {
           open={open}
           onToggle={() => setOpen((now) => !now)}
         />
-      </PreviewStage>
+      </ScreenBox>
 
       <div className="mt-3 flex flex-wrap items-center justify-end gap-x-6 gap-y-2">
         <button

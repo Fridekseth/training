@@ -9,6 +9,29 @@ import { GuidelineMark } from "./guideline-mark";
 */
 
 const STAGE = "rounded-lg border border-border bg-accent-soft";
+/**
+ * The grey box a screen stands in, as the component demos have it, with room round the screen.
+ * The grey is set in `style`, as in the demos, so it is the same by day and by night.
+ */
+const SCREEN_BOX = "rounded-lg border border-border p-8 sm:p-12";
+const SCREEN_GREY = { background: "#f1f1f1" };
+/** A small shadow under a screen, following its own outline, so a picture with rounded or open corners is shadowed by its shape. */
+const SCREEN_SHADOW = "[filter:drop-shadow(0_3px_8px_rgba(0,0,0,0.14))]";
+
+/** Screens, two to a row, or three phones in a row, in the grey box. Each child is one picture. */
+export function Screens({ children, phones = false }: { children: ReactNode; phones?: boolean }) {
+  return (
+    <div className={`my-6 ${SCREEN_BOX}`} style={SCREEN_GREY}>
+      <div
+        className={`mx-auto grid gap-4 [&_img]:block [&_img]:w-full [&_img]:[filter:drop-shadow(0_3px_8px_rgba(0,0,0,0.14))] ${
+          phones ? "max-w-[30rem] grid-cols-3" : "sm:grid-cols-2"
+        }`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
 /** Text inside a part. A paragraph written there comes out of markdown with its own spacing, which is taken off. */
 const BODY = "text-sm leading-6 text-muted [&_p]:m-0 [&_p]:text-sm [&_p]:leading-6 [&_p+p]:mt-2";
 
@@ -22,6 +45,7 @@ export function Figure({
   caption,
   plain = false,
   bare = false,
+  screen = false,
   zoom,
 }: {
   src: string;
@@ -30,9 +54,25 @@ export function Figure({
   plain?: boolean;
   /** A transparent picture straight on the page, with no plate or border. Its black lines turn light at night. */
   bare?: boolean;
+  /** A picture of a screen, set smaller in the grey box the component demos have, with a small shadow. */
+  screen?: boolean;
   /** Fills the plate edge to edge and scales the picture up by this much, cropping the margins. */
   zoom?: number;
 }) {
+  if (screen) {
+    return (
+      <figure className="my-6">
+        <div className={SCREEN_BOX} style={SCREEN_GREY}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt} className={`block w-full ${SCREEN_SHADOW}`} />
+        </div>
+        {caption ? (
+          <figcaption className="mt-2 text-sm leading-6 text-faint">{caption}</figcaption>
+        ) : null}
+      </figure>
+    );
+  }
+
   if (bare) {
     return (
       <figure className="my-6">

@@ -92,6 +92,54 @@ export function PreviewStage({
   );
 }
 
+/** The screen in a `ScreenBox` is shaped as a desktop screen, 16:9. */
+const DESKTOP = 9 / 16;
+
+/**
+ * An empty screen, shaped as a desktop screen, standing in the grey box the other components are
+ * tried in, with room round it and a soft shadow that lifts it off the box. Its height follows its
+ * width, so it keeps that shape at any size. A component that keeps to the corners of a screen
+ * keeps to the corners of this one.
+ */
+export function ScreenBox({
+  layer,
+  children,
+}: {
+  layer: RefObject<HTMLDivElement | null>;
+  children: ReactNode;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(340);
+
+  useEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    const measure = () => {
+      const style = getComputedStyle(element);
+      // The width inside the box's padding, less the 6px band left for the training frame on both sides.
+      const width =
+        element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 12;
+      setHeight(Math.round(width * DESKTOP));
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(element);
+    return () => watch.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={box}
+      className="rounded-lg border border-border p-8 sm:p-12 [&>div]:shadow-[0_6px_20px_rgba(0,0,0,0.14)]"
+      style={{ background: "#f1f1f1" }}
+    >
+      <PreviewStage layer={layer} ring height={height}>
+        {children}
+      </PreviewStage>
+    </div>
+  );
+}
+
 /**
  * A grey box with one component in the middle of it, at its own size. The components of the
  * prototype place themselves by the corner of a screen, so here that is taken off them, and the
