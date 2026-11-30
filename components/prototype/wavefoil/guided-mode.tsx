@@ -232,6 +232,10 @@ export function Tip({
         {step.label}
       </p>
       <div className={styles.tipBody} key={`body-${index}`}>
+        {step.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={step.image} alt="" className={styles.tipImage} />
+        ) : null}
         <p className={styles.tipText}>{step.text}</p>
         <div className={styles.tipActions}>
           <ObcButton
@@ -288,6 +292,7 @@ export function StepMenu({
   step,
   corner,
   variant = "light",
+  stack = true,
   onStep,
   onExit,
 }: {
@@ -296,11 +301,15 @@ export function StepMenu({
   corner: Corner;
   /** Light by default; dark is a teal panel with lighter cards, for a light background behind it. */
   variant?: "light" | "dark";
+  /** Packs long chapters into a stack; turned off only to show why it is there. */
+  stack?: boolean;
   onStep: (index: number) => void;
   onExit: () => void;
 }) {
   const lastIndex = sequence.steps.length - 1;
-  const layout = menuLayout(sequence.steps.length, Math.max(step, 0));
+  const layout = stack
+    ? menuLayout(sequence.steps.length, Math.max(step, 0))
+    : { first: 0, packedFrom: -1, packed: 0 };
 
   const value = (index: number) =>
     index < step ? SequenceValue.completed : index === step ? SequenceValue.active : SequenceValue.notStarted;

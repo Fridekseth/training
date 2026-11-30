@@ -14,6 +14,8 @@ export type Rect = { left: number; top: number; width: number; height: number };
 export type GuidedStep = {
   label: string;
   text: string;
+  /** A picture over the text, to help explain it. */
+  image?: string;
   /** The part of the screen left clear while everything else is washed; none washes it all. */
   hole: Rect | null;
   /** Where the explanation sits; steps explaining something above it hang from the bottom. */

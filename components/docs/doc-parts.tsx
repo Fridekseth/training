@@ -269,8 +269,9 @@ function Guideline({
 
   // A text example is the box alone; a picture stands on top of it, in one card.
   if (text && !src) return box;
+  // The box grows to the height of the card beside it, so a do and a don't always end level.
   return (
-    <div>
+    <div className="flex flex-col [&>:last-child]:flex-1">
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

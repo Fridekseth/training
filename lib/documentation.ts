@@ -16,8 +16,8 @@ export const DOCUMENTATION_SECTIONS = [
   {
     slug: "components",
     /** A picture for the card on the documentation page, from `public/`. */
-    image: "/documentation/components-collection.webp",
-    imageAlt: "The components of the learning pattern on one sheet: illustrations, colors, frames, an explanation box, a toast, a notification, cursors, comment pins, the mode tab and the step menu",
+    image: "/documentation/components-preview.webp",
+    imageAlt: "Components for learning: a recommended practice button, the mode tab, an explanation box, comment pins, a thread with a pinned message, and the step menu for a fire drill",
     imagePosition: "object-center",
     imageBg: "bg-white",
     title: "Components",
