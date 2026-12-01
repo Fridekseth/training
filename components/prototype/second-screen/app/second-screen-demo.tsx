@@ -32,7 +32,7 @@ export function SecondScreenDemo({ children }: { children?: ReactNode }) {
         </div>
       </div>
       <div
-        className="mx-auto shrink-0 md:mx-0"
+        className="dim-at-night mx-auto shrink-0 md:mx-0"
         style={{
           width: 392,
           maxWidth: "100%",

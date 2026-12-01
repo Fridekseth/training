@@ -62,7 +62,8 @@ export function PreviewStage({
       className={`relative ${
         // With a ring, the screen is inset by the frame's 6px band, so the frame drawn round it is
         // the edge of the demo, as wide as the text.
-        ring ? "m-1.5 w-[calc(100%-0.75rem)] rounded-md" : "w-full overflow-hidden rounded-lg border border-border"
+        // Without a ring it is the grey box itself, so it is a little dimmer at night.
+        ring ? "m-1.5 w-[calc(100%-0.75rem)] rounded-md" : "dim-at-night w-full overflow-hidden rounded-lg border border-border"
       }`}
       style={{
         height: screen.height * scale,
@@ -130,7 +131,7 @@ export function ScreenBox({
   return (
     <div
       ref={box}
-      className="rounded-lg border border-border p-8 sm:p-12 [&>div]:shadow-[0_6px_20px_rgba(0,0,0,0.14)]"
+      className="dim-at-night rounded-lg border border-border p-8 sm:p-12 [&>div]:shadow-[0_6px_20px_rgba(0,0,0,0.14)]"
       style={{ background: "#f1f1f1" }}
     >
       <PreviewStage layer={layer} ring height={height}>
@@ -172,7 +173,7 @@ export function ComponentStage({
 
   return (
     <div
-      className="flex overflow-x-auto rounded-lg border border-border p-8 sm:p-12"
+      className="dim-at-night flex overflow-x-auto rounded-lg border border-border p-8 sm:p-12"
       style={{ background: "#f1f1f1", minHeight }}
     >
       <div

@@ -48,7 +48,7 @@ export function WavefoilDemo() {
           width={786}
           height={590}
           overflowVisible={exploring}
-          className="box-content w-full max-w-[786px] rounded-lg border border-border shadow-sm"
+          className="dim-at-night box-content w-full max-w-[786px] rounded-lg border border-border shadow-sm"
         >
           <WavefoilStage conditions={conditions} onExploring={setExploring} shortcut={shortcut} />
         </ScaledFrame>

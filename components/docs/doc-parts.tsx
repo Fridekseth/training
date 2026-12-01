@@ -13,7 +13,7 @@ const STAGE = "rounded-lg border border-border bg-accent-soft";
  * The grey box a screen stands in, as the component demos have it, with room round the screen.
  * The grey is set in `style`, as in the demos, so it is the same by day and by night.
  */
-const SCREEN_BOX = "rounded-lg border border-border p-8 sm:p-12";
+const SCREEN_BOX = "dim-at-night rounded-lg border border-border p-8 sm:p-12";
 const SCREEN_GREY = { background: "#f1f1f1" };
 /** A small shadow under a screen, following its own outline, so a picture with rounded or open corners is shadowed by its shape. */
 const SCREEN_SHADOW = "[filter:drop-shadow(0_3px_8px_rgba(0,0,0,0.14))]";
@@ -90,7 +90,7 @@ export function Figure({
       <div
         className={
           plain
-            ? "overflow-hidden rounded-lg border border-border bg-white"
+            ? "dim-at-night overflow-hidden rounded-lg border border-border bg-white"
             : zoom
               ? `${STAGE} overflow-hidden`
               : `${STAGE} p-4`
@@ -317,7 +317,7 @@ function Guideline({
     <div className="flex flex-col [&>:last-child]:flex-1">
       {src && screen ? (
         <div
-          className="border border-b-0 border-border p-4 sm:p-5"
+          className="dim-at-night border border-b-0 border-border p-4 sm:p-5"
           style={{ ...SCREEN_GREY, borderRadius: `${RADIUS}px ${RADIUS}px 0 0` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -328,7 +328,7 @@ function Guideline({
         <img
           src={src}
           alt={alt ?? ""}
-          className="block w-full border border-b-0 border-border"
+          className="dim-at-night block w-full border border-b-0 border-border"
           style={{ borderRadius: `${RADIUS}px ${RADIUS}px 0 0` }}
         />
       ) : (

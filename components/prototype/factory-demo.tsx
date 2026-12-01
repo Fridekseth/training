@@ -32,7 +32,7 @@ export function FactoryDemo() {
       <ScaledFrame
         width={1080}
         height={608}
-        className="w-full min-w-0 flex-1 rounded-lg border border-border shadow-sm"
+        className="dim-at-night w-full min-w-0 flex-1 rounded-lg border border-border shadow-sm"
       >
         {/* Opening it again at a page is a new screen, so the page is asked for when it starts. */}
         <PrototypeStage

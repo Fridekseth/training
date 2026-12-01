@@ -22,11 +22,9 @@ export function SiteFooter() {
             />
             <span className="text-base font-semibold tracking-tight text-foreground">Learning in OpenBridge</span>
           </Link>
-          <p className="mt-4 max-w-md text-sm leading-6 text-muted">
-            An interaction design project at the Oslo School of Architecture and Design.
-          </p>
-          <p className="mt-1 max-w-md text-sm leading-6 text-faint">
-            Exploring how training might live inside OpenBridge interfaces.
+          <p className="mt-4 max-w-lg text-sm leading-6 text-muted">
+            An interaction design project at the Oslo School of Architecture and Design, exploring how
+            training might live inside OpenBridge interfaces.
           </p>
         </div>
       </div>

@@ -61,6 +61,20 @@
   filter: invert(1) hue-rotate(180deg);
 }
 
+/*
+  Pictures and demos on white or light grey: a little dimmer at night, so they do not glare on the
+  dark page. Their colours stay as they are, only less bright.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dim-at-night {
+    filter: brightness(0.93);
+  }
+}
+
+:root[data-theme="dark"] .dim-at-night {
+  filter: brightness(0.93);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);

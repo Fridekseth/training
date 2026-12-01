@@ -27,7 +27,8 @@ export default function DocumentationPage() {
           >
             <div
               className={`aspect-[16/9] overflow-hidden border-b border-border ${
-                "imageBg" in section ? section.imageBg : "bg-accent-soft"
+                // Every picture here has its own light ground, so each is a little dimmer at night.
+                "imageBg" in section ? `dim-at-night ${section.imageBg}` : "dim-at-night bg-accent-soft"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

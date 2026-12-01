@@ -82,7 +82,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl bg-accent-soft">
+          <div className="dim-at-night overflow-hidden rounded-2xl bg-accent-soft">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/hero/application-layers.svg"
@@ -96,7 +96,7 @@ export default async function HomePage() {
         <section className="mt-16 grid items-center gap-10 border-t border-border pt-16 md:grid-cols-5">
           <Link
             href="/documentation"
-            className="group block overflow-hidden rounded-2xl border border-border bg-white md:col-span-3"
+            className="dim-at-night group block overflow-hidden rounded-2xl border border-border bg-white md:col-span-3"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

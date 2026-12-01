@@ -25,7 +25,7 @@ function Card({ doc }: { doc: ComponentDoc }) {
     >
       {/* The same grey as the box the component is tried in on its page, so the picture has no edge. */}
       <div
-        className="flex aspect-[16/9] items-center justify-center overflow-hidden border-b border-border"
+        className="dim-at-night flex aspect-[16/9] items-center justify-center overflow-hidden border-b border-border"
         style={{ background: "#f1f1f1" }}
       >
         {doc.preview ? (
