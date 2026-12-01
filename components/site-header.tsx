@@ -6,15 +6,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { PAGE_CONTAINER } from "@/lib/layout";
+import { NAV } from "@/lib/nav";
 
-const NAV = [
-  { href: "/research", label: "Research" },
-  { href: "/blog", label: "Process" },
-  { href: "/prototype", label: "Demo" },
-  { href: "/documentation", label: "Documentation" },
-  { href: "/report", label: "Report" },
-  { href: "/about", label: "About" },
-] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
