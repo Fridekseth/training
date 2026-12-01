@@ -8,12 +8,11 @@ export const metadata = {
     "A hand holding a phone with the second screen prototype: a pitch, roll and heave instrument inside the outline of a hull",
   stage: "sketching",
   tags: ["second screen", "learning", "process"],
-  draft: true,
 };
 
 After the talks with industry professionals at the OpenBridge Seminar, and the feedback from the Wavefoil operator, I have decided to further explore the potential in second screens. It is not always practical to do the training at work, and the in-between time, such as commuting, or the time spent in the cabin at sea, could be utilized for productive learning.
 
-I've created a few concepts to test out, designed for mobile. I wanted to utilize the potential in the phone interactions that desktop doesn't have, like touch, haptics and gyro:
+I've created a few concepts to test out, designed for mobile. I wanted to utilize the potential in the phone interactions that desktop doesn't have, like touch and gyro:
 
 ### Component documentation gyro
 
@@ -30,9 +29,9 @@ I've created a few concepts to test out, designed for mobile. I wanted to utiliz
 
 One of the concepts in the maritime field that I've had the most trouble learning is the motion of the vessel in the water. This inspired me to use the gyro sensors in the phone to make a more tactile experience. The idea is that the phone represents the vessel, and that you can tip it in different directions and see how the movements register in the instruments.
 
-### Component documentation touch and haptics
+### Component documentation touch
 
-{/* Add photos or a video of the wave conditions concept here. */}
+![The wave conditions concept on three phones: with the wave height set to 1.3 the conditions are poor, at 3.8 the waves are optimal, and at 8.9 the waves are harmful for the foils](/posts/exploring-second-screens/wave-conditions.webp)
 
 With a touch screen, more playful interactions are much more accessible. For this Wave conditions component, I've tested making the documentation interactive, so you can change the wave parameter and watch it change.
 
@@ -40,7 +39,20 @@ Playful interactions like the two above, might be effective in making the initia
 
 ### Digital handover
 
-{/* Add photos or a video of the handover concept here. */}
+{/* The recording of the handover concept in a phone: rounded corners and a dark rim, standing in the grey box the other screens have. */}
+<div className="my-6 rounded-lg border border-border p-8 sm:p-12" style={{ background: "#f1f1f1" }}>
+  <div className="mx-auto w-full max-w-[17rem] rounded-[2.6rem] bg-[#1c1c1c] p-[9px] [filter:drop-shadow(0_3px_8px_rgba(0,0,0,0.18))]">
+    <video
+      src="/posts/exploring-second-screens/handover.mp4"
+      autoPlay
+      muted
+      loop
+      playsInline
+      aria-label="The handover concept on a phone: the Sync page with the crew coming on, staying and leaving, and a Catch up list with new notes from the previous captain and the last voyage's debrief"
+      className="block w-full rounded-[2.1rem]"
+    />
+  </div>
+</div>
 
 To further build on the «collaborate» idea, I've explored how the comments can be tied to the handover during changing of crew. What if you could get a full overview of everything new since your last shift? This would solve some of the moderating challenges that were raised at the seminar, and give the comments a direct recipient and purpose rather than just floating around in the system somewhere.
 
