@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FloatingNav } from "@/components/floating-nav";
 import { ComponentPreview } from "@/components/docs/previews";
 import { DocNav } from "@/components/docs/doc-nav";
 import { Pill } from "@/components/pill";
@@ -40,15 +41,10 @@ export default async function ComponentPage(props: PageProps<"/documentation/com
         </aside>
 
         <div className="min-w-0">
-          {/* Narrow screens: the same list, folded away above the page. */}
-          <details className="mb-6 rounded-lg border border-border px-4 py-3 lg:hidden">
-            <summary className="cursor-pointer text-sm font-medium text-foreground">
-              All components
-            </summary>
-            <div className="mt-4">
-              <DocNav docs={docs} current={slug} />
-            </div>
-          </details>
+          {/* Narrow screens: the list opens from a small bar in the corner, over the page. */}
+          <FloatingNav label="All components">
+            <DocNav docs={docs} current={slug} heading={false} />
+          </FloatingNav>
 
           <header className="mb-4">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

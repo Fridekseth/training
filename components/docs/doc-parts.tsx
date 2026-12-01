@@ -271,6 +271,7 @@ function Guideline({
   src,
   alt,
   text = false,
+  screen = false,
   children,
 }: {
   kind: "do" | "dont";
@@ -278,6 +279,8 @@ function Guideline({
   alt?: string;
   /** An example of wording, which has no picture. */
   text?: boolean;
+  /** A picture of a whole screen, set in the grey with room round it and a small shadow, as on the pattern pages. */
+  screen?: boolean;
   children: ReactNode;
 }) {
   const colour = GUIDELINE[kind];
@@ -312,7 +315,15 @@ function Guideline({
   // The box grows to the height of the card beside it, so a do and a don't always end level.
   return (
     <div className="flex flex-col [&>:last-child]:flex-1">
-      {src ? (
+      {src && screen ? (
+        <div
+          className="border border-b-0 border-border p-4 sm:p-5"
+          style={{ ...SCREEN_GREY, borderRadius: `${RADIUS}px ${RADIUS}px 0 0` }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt ?? ""} className={`block w-full ${SCREEN_SHADOW}`} />
+        </div>
+      ) : src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
@@ -333,12 +344,15 @@ function Guideline({
   );
 }
 
-export const Do = (props: { src?: string; alt?: string; text?: boolean; children: ReactNode }) => (
-  <Guideline kind="do" {...props} />
-);
-export const Dont = (props: { src?: string; alt?: string; text?: boolean; children: ReactNode }) => (
-  <Guideline kind="dont" {...props} />
-);
+type GuidelineProps = {
+  src?: string;
+  alt?: string;
+  text?: boolean;
+  screen?: boolean;
+  children: ReactNode;
+};
+export const Do = (props: GuidelineProps) => <Guideline kind="do" {...props} />;
+export const Dont = (props: GuidelineProps) => <Guideline kind="dont" {...props} />;
 
 /* ---- numbers ---- */
 

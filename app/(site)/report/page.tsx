@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FloatingNav } from "@/components/floating-nav";
 import Report from "@/content/report.mdx";
 import { ReportNav } from "@/components/report-nav";
 import { PAGE_CONTAINER } from "@/lib/layout";
@@ -37,15 +38,10 @@ export default function ReportPage() {
         </aside>
 
         <div className="min-w-0">
-          {/* Narrow screens: the same list, folded away above the report. */}
-          <details className="mb-6 rounded-lg border border-border px-4 py-3 lg:hidden">
-            <summary className="cursor-pointer text-sm font-medium text-foreground">
-              Contents
-            </summary>
-            <div className="mt-4">
-              <ReportNav headings={REPORT_HEADINGS} />
-            </div>
-          </details>
+          {/* Narrow screens: the headings open from a small bar in the corner, over the report. */}
+          <FloatingNav label="Contents">
+            <ReportNav headings={REPORT_HEADINGS} />
+          </FloatingNav>
 
           <header className="mb-4 max-w-[46rem]">
             <p className="text-lg tracking-tight text-muted">OpenBridge for learning:</p>

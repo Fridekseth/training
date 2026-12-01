@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { PAGE_CONTAINER } from "@/lib/layout";
 
@@ -91,8 +92,8 @@ export function SiteHeader() {
 
     let visible = true;
     const update = () => {
-      // On a narrow screen the links wrap under the logo, so the pill keeps the full width there.
-      const wide = window.matchMedia("(min-width: 540px)").matches;
+      // On a phone the links are in the menu, so the pill keeps the full width there.
+      const wide = window.matchMedia("(min-width: 640px)").matches;
       setSnug(visible && wide ? measure() : null);
     };
     // The picture counts as passed when its bottom has gone up behind the header.
@@ -136,7 +137,7 @@ export function SiteHeader() {
         {/* A single pill, so the navigation reads as one object on the page. */}
         <div
           ref={pill}
-          className="mx-auto flex flex-wrap items-center gap-x-4 gap-y-1 overflow-hidden rounded-full max-[539px]:rounded-3xl border border-accent/30 bg-accent-soft/80 px-4 py-2 backdrop-blur-sm sm:gap-x-6 sm:px-5"
+          className="mx-auto flex items-center gap-x-4 overflow-hidden rounded-full border border-accent/30 bg-accent-soft/80 px-4 py-2 backdrop-blur-sm sm:gap-x-6 sm:px-5"
           style={{
             // Lengths at both ends, so the browser can animate between them; a soft, long ease out.
             width: snug === null ? "100%" : `${snug}px`,
@@ -163,10 +164,10 @@ export function SiteHeader() {
             />
           </Link>
 
-          {/* Below 540px the links do not fit beside the logo, so they sit on a row of their own under the logo and the toggle, and wrap onto a second row on the narrowest screens. */}
+          {/* On a phone the links do not fit beside the logo, so they are in the menu instead. */}
           <nav
             ref={nav}
-            className="order-last flex w-full flex-1 basis-full flex-wrap items-center justify-center gap-x-4 gap-y-0.5 min-[540px]:order-none min-[540px]:flex-nowrap min-[540px]:basis-0 min-[540px]:w-auto min-[540px]:gap-3 sm:gap-4 md:gap-7"
+            className="hidden flex-1 items-center justify-center sm:flex sm:gap-4 md:gap-7"
           >
             {NAV.map(({ href, label }) => {
               const active =
@@ -176,7 +177,7 @@ export function SiteHeader() {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`py-1 text-[0.8125rem] transition-colors sm:text-[0.95rem] ${
+                  className={`py-1 text-[0.95rem] transition-colors ${
                     active
                       ? "font-medium text-accent"
                       : "text-foreground/80 hover:text-accent"
@@ -188,7 +189,10 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center text-accent max-[539px]:ml-auto">
+          {/* Before the toggle, so the toggle stays the last thing in the pill when the width is measured. */}
+          <MobileMenu items={NAV} pathname={pathname} />
+
+          <div className="hidden shrink-0 items-center text-accent sm:flex">
             <ThemeToggle />
           </div>
         </div>

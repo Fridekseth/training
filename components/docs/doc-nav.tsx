@@ -9,20 +9,25 @@ import { chip } from "@/lib/chip";
 export function DocNav({
   docs,
   current,
+  heading = true,
 }: {
   docs: ComponentDoc[];
   current?: string;
+  /** The link to all components above the list. Left out in the box on a phone, which has its name on the button that opens it. */
+  heading?: boolean;
 }) {
   return (
     <nav aria-label="Components" className="text-sm">
-      <Link
-        href="/documentation/components"
-        className={`mb-3 block px-3 font-medium transition-colors hover:text-accent ${
-          current ? "text-foreground" : "text-accent"
-        }`}
-      >
-        All components
-      </Link>
+      {heading ? (
+        <Link
+          href="/documentation/components"
+          className={`mb-3 block px-3 font-medium transition-colors hover:text-accent ${
+            current ? "text-foreground" : "text-accent"
+          }`}
+        >
+          All components
+        </Link>
+      ) : null}
 
       {/* Each page its own pill, stacked, so they read as separate pages and not as one long scroll. */}
       <ul className="space-y-1">

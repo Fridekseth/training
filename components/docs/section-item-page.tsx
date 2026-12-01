@@ -1,4 +1,5 @@
 import { SectionMenu } from "@/components/docs/section-menu";
+import { FloatingNav } from "@/components/floating-nav";
 import { Todo } from "@/components/docs/doc-parts";
 import { Pill } from "@/components/pill";
 import {
@@ -27,14 +28,10 @@ export async function SectionItemPage({ section: key, slug }: { section: Section
         </aside>
 
         <div className="min-w-0">
-          <details className="mb-6 rounded-lg border border-border px-4 py-3 lg:hidden">
-            <summary className="cursor-pointer text-sm font-medium text-foreground">
-              All in {section.title.toLowerCase()}
-            </summary>
-            <div className="mt-4">
-              <SectionMenu section={key} title={section.title} items={items} current={slug} />
-            </div>
-          </details>
+          {/* Narrow screens: the list opens from a small bar in the corner, over the page. */}
+          <FloatingNav label={`All in ${section.title.toLowerCase()}`}>
+            <SectionMenu section={key} title={section.title} items={items} current={slug} heading={false} />
+          </FloatingNav>
 
           <header>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
