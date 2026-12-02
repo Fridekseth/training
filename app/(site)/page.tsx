@@ -82,11 +82,11 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="dim-at-night overflow-hidden rounded-2xl bg-accent-soft">
+          <div className="overflow-hidden rounded-2xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hero/application-layers.svg"
-              alt="Isometric drawings of puzzle pieces, speech bubbles, a warning triangle, a dumbbell, a book, a bar chart and a magnifying glass"
+              src="/report/bridge-mockup.webp"
+              alt="Two screens on a ship's bridge, by the window: on the left the learning layer's voyage reflection, with a guided step explaining the voyage overview, and on the right the Wavefoil overview"
               className="block aspect-[4/3] w-full object-cover"
             />
           </div>
