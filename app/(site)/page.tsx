@@ -100,7 +100,7 @@ export default async function HomePage() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/documentation/components-collection.webp"
+              src="/documentation/components-overview.webp"
               alt="The learning layer on one sheet: isometric illustrations, the teal colour ramp, the frames, an explanation box, a toast, a notification, the cursors, a recommended practice button, comment pins, the mode tab and the step menu"
               className="block w-full transition-transform duration-300 group-hover:scale-[1.02]"
             />
